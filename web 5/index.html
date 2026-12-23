@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My Tasks</h1>
+            <p>Organize your day, achieve your goals.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <div class="task-form">
+            <input type="text" id="taskInput"
+                placeholder="Enter your task...">
+
+            <select id="priorityInput">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <input type="date" id="dateInput">
+
+            <button id="addBtn" onclick="addTask()">Add Task</button>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput"
+                placeholder="Search tasks..." oninput="renderTasks()">
+
+            <div class="filters">
+                <button class="filter active"
+                    onclick="setFilter('all', this)">All</button>
+
+                <button class="filter"
+                    onclick="setFilter('pending', this)">Pending</button>
+
+                <button class="filter"
+                    onclick="setFilter('completed', this)">Completed</button>
+            </div>
+        </div>
+
+        <div id="taskList"></div>
+
+        <div class="bottom-actions">
+            <button onclick="clearCompleted()">
+                Clear Completed Tasks
+            </button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
